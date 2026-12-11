@@ -1,0 +1,67 @@
+:root,
+[data-theme="light"] {
+  --ns-bg: #f8fafc;
+  --ns-surface: #ffffff;
+  --ns-surface-subtle: #f1f5f9;
+  --ns-surface-hover: #f8fafc;
+  --ns-border: #e2e8f0;
+  --ns-border-strong: #cbd5e1;
+
+  --ns-text: #0f172a;
+  --ns-text-secondary: #334155;
+  --ns-text-muted: #64748b;
+
+  --ns-primary: #2563eb;
+  --ns-primary-hover: #1d4ed8;
+  --ns-primary-fg: #ffffff;
+  --ns-primary-soft: #eff6ff;
+
+  --ns-success-bg: #dcfce7;
+  --ns-success-fg: #166534;
+  --ns-warning-bg: #fef3c7;
+  --ns-warning-fg: #92400e;
+  --ns-danger-bg: #fee2e2;
+  --ns-danger-fg: #991b1b;
+
+  --ns-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --ns-shadow-md: 0 6px 20px rgba(15, 23, 42, 0.06);
+  --ns-header-bg: rgba(255, 255, 255, 0.86);
+}
+
+[data-theme="dark"] {
+  --ns-bg: #0b1120;
+  --ns-surface: #111827;
+  --ns-surface-subtle: #1e293b;
+  --ns-surface-hover: #172033;
+  --ns-border: #1f2937;
+  --ns-border-strong: #334155;
+
+  --ns-text: #f1f5f9;
+  --ns-text-secondary: #cbd5e1;
+  --ns-text-muted: #94a3b8;
+
+  --ns-primary: #38bdf8;
+  --ns-primary-hover: #0ea5e9;
+  --ns-primary-fg: #0b1120;
+  --ns-primary-soft: rgba(56, 189, 248, 0.14);
+
+  --ns-success-bg: rgba(34, 197, 94, 0.16);
+  --ns-success-fg: #4ade80;
+  --ns-warning-bg: rgba(245, 158, 11, 0.16);
+  --ns-warning-fg: #fbbf24;
+  --ns-danger-bg: rgba(239, 68, 68, 0.16);
+  --ns-danger-fg: #f87171;
+
+  --ns-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --ns-shadow-md: 0 8px 28px rgba(0, 0, 0, 0.45);
+  --ns-header-bg: rgba(11, 17, 32, 0.86);
+}
+
+:root {
+  --ns-font-sans: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --ns-font-body: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --ns-radius-sm: 8px;
+  --ns-radius-md: 12px;
+  --ns-radius-lg: 16px;
+  --ns-container: 1220px;
+}

@@ -1,0 +1,28 @@
+flowchart TD
+    Main["src/main.tsx"] --> App["src/App.tsx"]
+    Main --> GlobalCSS["src/styles/global.css"] --> TokensCSS["src/styles/tokens.css"]
+    App --> ThemeCtx["context/ThemeContext.tsx"]
+    App --> AuthCtx["context/AuthContext.tsx"]
+    App --> ToastCtx["context/ToastContext.tsx"]
+    App --> Layout["components/Layout.tsx"]
+    Layout --> Header["components/Header.tsx"]
+    Layout --> Footer["components/Footer.tsx"]
+    Header --> Cmd["components/CommandSearchModal.tsx"]
+    Cmd --> Services
+    Config["api/config.ts"] --> Client["api/httpClient.ts"]
+    Endpoints["api/endpoints.ts"] --> Services
+    Client --> Services
+    subgraph Services["src/services/*"]
+      S1["internshipsService.ts"]
+      S2["jobsService.ts"]
+      S3["coursesService.ts"]
+      S4["homeService.ts"]
+      S5["taxonomyService.ts"]
+      S6["authService.ts"]
+    end
+    Hook["hooks/useAsyncResource.ts"] --> Client
+    Pages["src/pages/*"] --> Hook
+    Pages --> OppFilter["components/OpportunityFilter.tsx"]
+    Pages --> OppCards["components/OpportunityCards.tsx"]
+    Pages --> Marquee["components/CompaniesMarquee.tsx"]
+    Pages --> Feedback["components/StateFeedback.tsx"]
