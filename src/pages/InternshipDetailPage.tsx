@@ -1,3 +1,4 @@
+import SafeImage from "@/components/SafeImage";
 import {
   IconArrowLeft,
   IconCalendar,
@@ -64,7 +65,7 @@ export default function InternshipDetailPage() {
                   {intern.title}
                 </div>
               </div>
-              <img
+              <SafeImage
                 src={intern.img}
                 alt={intern.title}
                 width={64}

@@ -1,3 +1,4 @@
+import SafeImage from "./SafeImage";
 import {
   IconArrowRight,
   IconBriefcase,
@@ -27,7 +28,7 @@ export function InternshipCard({ item }: { item: Internship }) {
             {item.title}
           </div>
         </div>
-        <img
+        <SafeImage
           src={item.img}
           alt={item.title}
           width={44}
@@ -84,7 +85,7 @@ export function JobCard({ item }: { item: Job }) {
             {item.title}
           </div>
         </div>
-        <img
+        <SafeImage
           src={item.img}
           alt={item.title}
           width={44}
@@ -131,7 +132,7 @@ export function CourseCard({ item }: { item: Course }) {
       to={`/courses/${item.id}`}
       className="ns-card ns-card-interactive"
       style={{ padding: 0, overflow: "hidden", display: "flex", flexDirection: "column" }}>
-      <img
+      <SafeImage
         src={item.img}
         alt={item.title}
         loading="lazy"
@@ -164,7 +165,7 @@ export function BigCourseCard({ item }: { item: BigCourse }) {
       to={`/big-courses/${item.id}`}
       className="ns-card ns-card-interactive"
       style={{ padding: 0, overflow: "hidden", display: "flex", flexDirection: "column" }}>
-      <img
+      <SafeImage
         src={item.img}
         alt={item.title}
         loading="lazy"

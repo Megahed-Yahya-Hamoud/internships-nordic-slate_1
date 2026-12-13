@@ -1,3 +1,4 @@
+import SafeImage from "@/components/SafeImage";
 import { IconArrowRight, IconFlame } from "@tabler/icons-react";
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
@@ -86,11 +87,11 @@ export default function HomePage() {
           <div className="ns-grid-3">
             {trending.slice(0, 3).map(item => (
               <Link key={item.id} to={item.link} className="ns-card ns-card-interactive" style={{ padding: 0, overflow: "hidden" }}>
-                <img
+                <SafeImage
                   src={item.img}
                   alt={`Trending highlight ${item.id}`}
                   loading="lazy"
-                  style={{ width: "100%", height: 185, objectFit: "cover", display: "block" }}
+                  style={{ width: "100%", height: "auto", display: "block" }}
                 />
               </Link>
             ))}

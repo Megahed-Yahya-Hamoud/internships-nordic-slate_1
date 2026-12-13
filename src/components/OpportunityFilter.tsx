@@ -52,9 +52,8 @@ export default function OpportunityFilter({
 
   return (
     <aside
-      className="ns-card"
-      aria-label="Filter opportunities"
-      style={{ position: "sticky", top: 84 }}>
+      className="ns-card ns-filter"
+      aria-label="Filter opportunities">
       <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 16 }}>
         <IconFilter size={18} style={{ color: "var(--ns-primary)" }} />
         <h3 style={{ margin: 0, fontSize: 16 }}>Filters</h3>
@@ -131,7 +130,7 @@ export default function OpportunityFilter({
           </datalist>
         </div>
 
-        <div style={{ display: "flex", gap: 8, marginTop: 18 }}>
+        <div className="ns-filter-actions">
           <button
             type="button"
             className="ns-btn ns-btn-ghost"

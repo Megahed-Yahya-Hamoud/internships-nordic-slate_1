@@ -1,3 +1,4 @@
+import SafeImage from "@/components/SafeImage";
 import {
   IconArrowLeft,
   IconCheck,
@@ -127,7 +128,7 @@ export default function CourseDetailPage() {
 
               {course.img2 && (
                 <div style={{ textAlign: "center", paddingTop: 10 }}>
-                  <img
+                  <SafeImage
                     src={course.img2}
                     alt={`Why learn ${course.title}`}
                     loading="lazy"
@@ -199,7 +200,7 @@ export default function CourseDetailPage() {
               {STUDENT_REVIEWS.map(r => (
                 <div key={r.id} className="ns-card" style={{ display: "flex", flexDirection: "column", gap: 10 }}>
                   <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                    <img src={r.avatar} alt={r.name} width={36} height={36} style={{ borderRadius: "50%" }} loading="lazy" />
+                    <SafeImage src={r.avatar} alt={r.name} width={36} height={36} style={{ borderRadius: "50%" }} loading="lazy" />
                     <div>
                       <strong style={{ fontSize: 14, display: "block" }}>{r.name}</strong>
                       <span style={{ fontSize: 11, color: "var(--ns-text-muted)" }}>{r.timeAgo}</span>

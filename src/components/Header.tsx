@@ -42,6 +42,21 @@ export default function Header() {
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
+  useEffect(() => {
+    const onResize = () => {
+      if (window.innerWidth > 1100) setMobileOpen(false);
+    };
+    const onEsc = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMobileOpen(false);
+    };
+    window.addEventListener("resize", onResize);
+    window.addEventListener("keydown", onEsc);
+    return () => {
+      window.removeEventListener("resize", onResize);
+      window.removeEventListener("keydown", onEsc);
+    };
+  }, []);
+
   function handleLogout() {
     logoutSession();
     showToast("Logged out successfully", "success");
@@ -53,13 +68,13 @@ export default function Header() {
     <>
       <header className="ns-header">
         <div className="ns-container ns-header-inner">
-          <div style={{ display: "flex", alignItems: "center", gap: 24 }}>
+          <div className="ns-header-left">
             <Link to="/" className="ns-brand" aria-label="Internships Home">
               <span className="ns-brand-dot" aria-hidden="true">I</span>
               <span>Internships</span>
             </Link>
 
-            <nav className="ns-nav ns-desktop-only" aria-label="Primary navigation">
+            <nav className="ns-nav ns-hdr-desktop" aria-label="Primary navigation">
               {NAV_ITEMS.map(item => (
                 <NavLink
                   key={item.to}
@@ -77,7 +92,7 @@ export default function Header() {
           <div className="ns-header-actions">
             <button
               type="button"
-              className="ns-search-trigger ns-desktop-only"
+              className="ns-search-trigger ns-hdr-desktop"
               onClick={() => setSearchOpen(true)}
               aria-label="Open quick search">
               <IconSearch size={15} />
@@ -94,7 +109,7 @@ export default function Header() {
               {theme === "light" ? <IconMoon size={18} /> : <IconSun size={18} />}
             </button>
 
-            <div className="ns-desktop-only" style={{ display: "flex", alignItems: "center", gap: 8 }}>
+            <div className="ns-hdr-desktop ns-header-auth">
               {isAuthenticated ? (
                 <>
                   <div
@@ -134,7 +149,7 @@ export default function Header() {
 
             <button
               type="button"
-              className="ns-icon-btn ns-mobile-only"
+              className="ns-icon-btn ns-hdr-mobile"
               onClick={() => setMobileOpen(v => !v)}
               aria-label="Toggle navigation menu"
               aria-expanded={mobileOpen}>
@@ -142,17 +157,10 @@ export default function Header() {
             </button>
           </div>
         </div>
-      </header>
 
       {mobileOpen && (
-        <div
-          style={{
-            background: "var(--ns-surface)",
-            borderBottom: "1px solid var(--ns-border)",
-            padding: 16,
-          }}
-          className="ns-mobile-only">
-          <div style={{ width: "100%", display: "flex", flexDirection: "column", gap: 8 }}>
+        <div className="ns-mobile-menu ns-hdr-mobile-block">
+          <div className="ns-container ns-mobile-menu-inner">
             <button
               type="button"
               className="ns-btn ns-btn-ghost"
@@ -194,6 +202,7 @@ export default function Header() {
           </div>
         </div>
       )}
+      </header>
 
       <CommandSearchModal open={searchOpen} onClose={() => setSearchOpen(false)} />
     </>

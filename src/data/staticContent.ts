@@ -1,3 +1,6 @@
+// Brand logos served as SVG by Simple Icons (https://simpleicons.org)
+const icon = (slug: string) => `https://cdn.simpleicons.org/${slug}`;
+
 export const PARTNER_COMPANIES = [
   { name: "Amazon", logo: "https://1000logos.net/wp-content/uploads/2016/10/Amazon-Logo.png" },
   { name: "Sony", logo: "https://1000logos.net/wp-content/uploads/2021/05/Sony-logo.png" },
@@ -7,6 +10,24 @@ export const PARTNER_COMPANIES = [
   { name: "HCL", logo: "https://1000logos.net/wp-content/uploads/2023/03/HCL-Logo-1976.png" },
   { name: "Airtel", logo: "https://1000logos.net/wp-content/uploads/2023/06/Airtel-logo.png" },
   { name: "Reliance Jio", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Reliance_Jio_Logo_%28October_2015%29.svg/2048px-Reliance_Jio_Logo_%28October_2015%29.svg.png" },
+  { name: "Google", logo: icon("google") },
+  { name: "Meta", logo: icon("meta") },
+  { name: "Netflix", logo: icon("netflix") },
+  { name: "Spotify", logo: icon("spotify") },
+  { name: "Adobe", logo: icon("adobe") },
+  { name: "Intel", logo: icon("intel") },
+  { name: "IBM", logo: icon("ibm") },
+  { name: "Oracle", logo: icon("oracle") },
+  { name: "PayPal", logo: icon("paypal") },
+  { name: "Uber", logo: icon("uber") },
+  { name: "Airbnb", logo: icon("airbnb") },
+  { name: "NVIDIA", logo: icon("nvidia") },
+  { name: "Cisco", logo: icon("cisco") },
+  { name: "Samsung", logo: icon("samsung") },
+  { name: "Salesforce", logo: icon("salesforce") },
+  { name: "Shopify", logo: icon("shopify") },
+  { name: "Stripe", logo: icon("stripe") },
+  { name: "Slack", logo: icon("slack") },
 ];
 
 export const PLATFORM_STATS = [

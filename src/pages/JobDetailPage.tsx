@@ -1,3 +1,4 @@
+import SafeImage from "@/components/SafeImage";
 import {
   IconArrowLeft,
   IconBriefcase,
@@ -63,7 +64,7 @@ export default function JobDetailPage() {
                   {job.title}
                 </div>
               </div>
-              <img
+              <SafeImage
                 src={job.img}
                 alt={job.title}
                 width={64}
