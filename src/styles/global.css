@@ -245,14 +245,25 @@ img { max-width: 100%; }
 
 /* Surfaces & Cards */
 .ns-card {
- /* background: var(--ns-surface); */
-  border: 2.5px solid var(--ns-border);
-  border-radius: 25px;
+ background: var(--ns-surface);
+  border: 1px solid var(--ns-border);
+  border-radius: var(--ns-radius-md);
   padding: 20px;
   box-shadow: var(--ns-shadow-sm);
   transition: border-color 0.16s, box-shadow 0.16s, transform 0.16s;
-  @media (min-width: 768px) {
-  border: 0px solid var(--ns-border);
+}
+
+.ns-card:has(.link-card-img) {
+  border: 2px solid var(--ns-border) ;
+  border-radius: 25px ;
+  @media (max-width: 768px) {
+  border-radius: 46px ;
+  }
+  @media (max-width: 568px) {
+  border-radius: 35px ;
+  }
+  @media (max-width: 436px) {
+  border-radius: 25px ;
   }
 }
 

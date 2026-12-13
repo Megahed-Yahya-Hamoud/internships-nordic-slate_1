@@ -86,11 +86,12 @@ export default function HomePage() {
         {!loadTrend && !errTrend && trending && (
           <div className="ns-grid-3">
             {trending.slice(0, 3).map(item => (
-              <Link key={item.id} to={item.link} className="ns-card ns-card-interactive" style={{ padding: 0, overflow: "hidden" }}>
+              <Link key={item.id} to={item.link} className="ns-card ns-card-interactive link-card" style={{ padding: 0, overflow: "hidden" }}>
                 <SafeImage
                   src={item.img}
                   alt={`Trending highlight ${item.id}`}
                   loading="lazy"
+                  className="link-card-img"
                   style={{ width: "100%", height: "auto", display: "block" }}
                 />
               </Link>
